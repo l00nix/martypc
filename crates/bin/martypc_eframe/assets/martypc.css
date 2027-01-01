@@ -624,4 +624,41 @@ canvas {
 }
 
 .boot-disk div { flex-wrap: wrap; }
+#library { min-width: 162px; }
+#library:disabled { opacity: .55; }
 #vhd_name { width: 100%; max-width: 350px; }
+@media (max-width: 480px) { .boot-disk label { width: 100%; } }
+
+#library { max-width: min(55vw, 212px); text-overflow: ellipsis; }
+:is(#save_vhd, #manage_vhd) {
+    width: min(390px, 82vw); border: 1px solid #9188b6; border-radius: 14px;
+    padding: 24px; background: #302948; color: #f6f4ff;
+    font: 15px/1.45 Helvetica, sans-serif; box-shadow: 0 15px 55px #0008;
+}
+:is(#save_vhd, #manage_vhd)::backdrop { background: #0e0927a8; }
+:is(#save_vhd, #manage_vhd) h2 { margin: 0 0 14px; font-size: 21px; }
+:is(#save_vhd, #manage_vhd) p { overflow-wrap: anywhere; }
+:is(#save_vhd, #manage_vhd) label { display: block; font-weight: bold; margin-bottom: 6px; }
+#disk_name, #rename_name { box-sizing: border-box; width: 100%; padding: 10px; font: inherit;
+    background: #201b35; border: 1px solid #9188b6; border-radius: 6px; color: white; }
+:is(#save_vhd, #manage_vhd) :focus-visible { outline: 2px solid #80dcfd; outline-offset: 2px; }
+#save_hint { font-size: 14px; color: #d8d1ec; }
+#save_status.problem, #manage_error { color: #ffccac; }
+.save_actions { display: flex; flex-wrap: wrap; gap: 9px; justify-content: flex-end; margin-top: 20px; }
+.save_actions button { padding: 9px 15px; font: inherit; font-weight: bold; cursor: pointer;
+    color: white; border-radius: 6px; border: 1px solid #9188b6; background: #42395f; }
+#save_submit, #manage_submit { background: #006185; border-color: #82dcff; }
+.save_actions button:disabled { opacity: .6; cursor: wait; }
+.save_actions button:hover { filter: brightness(1.2); }
+
+#saved_actions[hidden] { display: none; }
+#saved_actions { margin-top: 6px; color: #d8d1ec; font-size: 14px; }
+#saved_actions button { font: inherit; font-weight: bold; color: #a4eaff; cursor: pointer;
+    padding: 4px 6px; border: none; background: transparent; border-radius: 4px; }
+#saved_actions button:hover { background: #ffffff18; }
+#saved_actions #vhd_delete { color: #ffc4bc; }
+#manage_submit.danger, #save_submit.danger { background: #a02a3d; border-color: #ffb1b9; }
+#manage_title, #save_title { overflow-wrap: anywhere; }
+#manage_error:empty { display: none; }
+
+.boot-disk [hidden] { display: none; }

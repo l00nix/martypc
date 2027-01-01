@@ -50,6 +50,12 @@ impl GuiState {
                     self.event_queue.send(GuiEvent::DownloadBootVHD);
                     ui.close();
                 }
+                if self.web_library && ui.button("Save VHD to Library…")
+                    .on_hover_text("Save a copy or update the current shared disk after guest shutdown.")
+                    .clicked() {
+                    self.event_queue.send(GuiEvent::SaveBootVHD);
+                    ui.close();
+                }
                 if let Some(name) = self.hdds.first().and_then(|disk| disk.filename()) {
                     ui.weak(format!("Drive 0: {}", name));
                 }

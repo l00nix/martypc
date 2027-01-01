@@ -458,6 +458,7 @@ impl Emulator {
                 .ok_or_else(|| anyhow::anyhow!("XT-IDE required"))?;
             xt.set_vhd(0, disk).map_err(|e| anyhow::anyhow!("Cannot attach VHD: {e}"))?;
             self.gui.local_boot_disk = true;
+            self.gui.web_library = crate::wasm::boot_disk::library_enabled();
             return Ok(vec![MountInfo { index: 0, name }]);
         }
         // First, retrieve the list of VHD images specified in the machine configuration.

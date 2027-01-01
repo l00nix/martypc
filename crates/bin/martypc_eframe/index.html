@@ -78,6 +78,43 @@
 <!-- The WASM code will resize the canvas dynamically -->
 <!-- the id is hardcoded in main.rs . so, make sure both match. -->
 <canvas id="the_canvas_id"></canvas>
+<dialog id="save_vhd" aria-labelledby="save_title">
+    <form id="save_form">
+        <h2 id="save_title">Save VHD to Library</h2>
+        <div id="save_fields">
+            <p>Shut down the guest before saving so all changes reach the disk.</p>
+            <p id="overwrite_hint" hidden>This replaces the shared disk for everyone. You cannot undo this change.</p>
+            <div id="copy_fields">
+                <label for="disk_name">New disk name</label>
+                <input id="disk_name" maxlength="48" autocomplete="off" required autofocus
+                       placeholder="My ELKS setup" aria-describedby="save_hint">
+                <p id="save_hint">Anyone on this internal site can open the saved copy. The original disk stays unchanged.</p>
+            </div>
+        </div>
+        <p id="save_status" role="status"></p>
+        <div class="save_actions">
+            <button type="button" id="save_cancel">Cancel</button>
+            <button type="button" id="save_as" hidden>Save as new…</button>
+            <button type="submit" id="save_submit">Save copy</button>
+        </div>
+    </form>
+</dialog>
+
+<dialog id="manage_vhd" aria-labelledby="manage_title" aria-describedby="manage_detail">
+    <form id="manage_form">
+        <h2 id="manage_title"></h2>
+        <p id="manage_detail"></p>
+        <div id="rename_fields">
+            <label for="rename_name">New disk name</label>
+            <input id="rename_name" maxlength="48" autocomplete="off" required>
+        </div>
+        <p id="manage_error" role="alert"></p>
+        <div class="save_actions">
+            <button type="button" id="manage_cancel" autofocus>Cancel</button>
+            <button type="submit" id="manage_submit"></button>
+        </div>
+    </form>
+</dialog>
 
 <!-- Initial screen with "Click to start" -->
 <div class="start-overlay" id="start_screen">
@@ -132,12 +169,23 @@
 
         <section class="boot-disk" aria-label="Boot disk">
             <div>
+                <label hidden id="library_label" class="system-options-label" for="library">VHD library</label>
+                <select class="system-options-select" id="library" hidden disabled>
+                    <option value="">MartyPC default</option>
+                    <optgroup label="Built-in disks" id="template_disks" hidden></optgroup>
+                    <optgroup label="Saved disks" id="saved_disks" hidden></optgroup>
+                </select>
                 <input type="file" id="vhd_input" accept=".vhd" hidden>
                 <button class="system-options-select" id="vhd_choose" type="button" disabled>Upload VHD</button>
                 <span id="vhd_name" hidden></span>
                 <button id="vhd_clear" type="button" aria-label="Clear selection" title="Use default disk" hidden>×</button>
             </div>
             <p id="vhd_status" role="status"></p>
+            <div id="saved_actions" hidden>
+                <span>Shared disk</span>
+                <button id="vhd_rename" type="button">Rename</button>
+                <button id="vhd_delete" type="button">Delete…</button>
+            </div>
         </section>
 
         <!-- main.rs attaches the WASM startup handler to this element. -->

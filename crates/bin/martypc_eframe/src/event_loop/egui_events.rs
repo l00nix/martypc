@@ -376,6 +376,8 @@ pub fn handle_egui_event(
         }
         #[cfg(target_arch = "wasm32")]
         GuiEvent::DownloadBootVHD => crate::wasm::boot_disk::download(),
+        #[cfg(target_arch = "wasm32")]
+        GuiEvent::SaveBootVHD => crate::wasm::boot_disk::save_to_library(),
         GuiEvent::LoadVHD(drive_idx, image_idx) => {
             handle_load_vhd(emu, *drive_idx, FileSelectionContext::Index(*image_idx));
         }

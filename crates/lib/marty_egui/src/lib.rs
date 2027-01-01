@@ -240,6 +240,8 @@ pub enum GuiEvent {
     CassetteDeck(CassetteDeckEvent),
     #[cfg(target_arch = "wasm32")]
     DownloadBootVHD,
+    #[cfg(target_arch = "wasm32")]
+    SaveBootVHD,
     LoadVHD(usize, usize),
     DetachVHD(usize),
     CreateVHD(VhdCreateRequest),

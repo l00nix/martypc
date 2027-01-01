@@ -15,6 +15,10 @@ extern "C" {
     fn disk_write(offset: u32, data: &[u8]);
     #[wasm_bindgen(js_namespace = window, js_name = martyDownloadDisk)]
     pub fn download();
+    #[wasm_bindgen(js_namespace = window, js_name = martySaveToLibrary)]
+    pub fn save_to_library();
+    #[wasm_bindgen(js_namespace = window, js_name = martyLibraryEnabled)]
+    pub fn library_enabled() -> bool;
 }
 
 /// Share the emulator's actual format table with the launcher before enabling Start.

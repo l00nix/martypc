@@ -307,6 +307,8 @@ pub struct GuiState {
     pub(crate) floppy_drives: Vec<GuiFloppyDriveInfo>,
     #[cfg(target_arch = "wasm32")]
     pub local_boot_disk: bool,
+    #[cfg(target_arch = "wasm32")]
+    pub web_library: bool,
     pub(crate) hdds: Vec<GuiHddInfo>,
     pub(crate) carts: Vec<GuiCartInfo>,
     pub(crate) cassette_interface: bool,
@@ -483,6 +485,8 @@ impl GuiState {
             floppy_drives: Vec::new(),
             #[cfg(target_arch = "wasm32")]
             local_boot_disk: false,
+            #[cfg(target_arch = "wasm32")]
+            web_library: false,
             hdds: Vec::new(),
             carts: Vec::new(),
             cassette_interface: false,

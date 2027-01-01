@@ -22,3 +22,6 @@ dynamic VHDs and VHDX are unsupported.
 To check a build, try a truncated disk and confirm that Start is disabled.
 Clear the error, open a supported disk, create a file in the guest and shut
 down. Download and boot the copy. Check that the file appears only in the copy.
+
+For shared templates and persistent disks on a trusted server, see the
+[optional VHD library](../../../util/web-services/saves/README.md).
