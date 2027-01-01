@@ -50,6 +50,12 @@ impl BusInterface {
     /// to optionally tick itself to bring itself in sync with CPU state.
     #[allow(unused_variables)]
     pub fn io_read_u8(&mut self, port: u16, cycles: u32) -> u8 {
+        #[cfg(target_arch = "wasm32")]
+        if (0x320..0x340).contains(&port) {
+            if let Some(nic) = &self.web_nic {
+                return (nic.read)(port as u8 & 31);
+            }
+        }
         // Convert cycles to system clock ticks
         let sys_ticks = match self.cpu_factor {
             ClockFactor::Divisor(d) => d as u32 * cycles,
@@ -212,6 +218,18 @@ impl BusInterface {
     /// to optionally tick itself to bring itself in sync with CPU state.
     #[allow(unused_variables)]
     pub fn io_write_u8(&mut self, port: u16, data: u8, cycles: u32, analyzer: Option<&mut LogicAnalyzer>) {
+        #[cfg(target_arch = "wasm32")]
+        if (0x320..0x340).contains(&port) {
+            if let Some(nic) = &self.web_nic {
+                (nic.write)(port as u8 & 31, data);
+                if (nic.interrupt)() {
+                    if let Some(pic) = self.pic1.as_mut() {
+                        pic.pulse_interrupt(5);
+                    }
+                }
+                return;
+            }
+        }
         // Convert cycles to system clock ticks
         let sys_ticks = match self.cpu_factor {
             ClockFactor::Divisor(n) => cycles * (n as u32),

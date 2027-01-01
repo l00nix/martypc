@@ -1,3 +1,15 @@
+#net_status {
+    position: fixed;
+    z-index: 20;
+    bottom: 8px;
+    left: 8px;
+    padding: 8px;
+    border-radius: 4px;
+    color: white;
+    background: #45283d;
+    font: 14px Helvetica, sans-serif;
+}
+
 html {
     /* Remove touch delay: */
     touch-action: manipulation;

@@ -29,6 +29,7 @@ pub mod file_open;
 pub mod file_save;
 pub mod util;
 pub mod worker;
+pub mod ne2000;
 
 pub use util::get_base_url;
 pub use worker::spawn;

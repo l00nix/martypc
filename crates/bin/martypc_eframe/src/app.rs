@@ -527,6 +527,13 @@ impl MartyApp {
             }
         }
 
+        // Use 320h on XT-IDE profiles, leaving 300h to the disk controller.
+        #[cfg(target_arch = "wasm32")]
+        if crate::wasm::ne2000::enabled() && emu.machine.xtide_mut().is_some() {
+            use crate::wasm::ne2000::{interrupt, read, write};
+            emu.machine.bus_mut().web_nic = Some(marty_core::bus::WebNic { read, write, interrupt });
+        }
+
         // Attach VHD images specified in config.
         match emu.mount_vhds() {
             Ok(mounted_vhds) => {
@@ -588,6 +595,16 @@ impl MartyApp {
     /// Called each time the UI needs repainting, which may be many times per second.
     /// A display manager must be created before this is called.
     fn update_frame(&mut self, ui: &mut egui::Ui, _frame: &mut eframe::Frame) {
+        // Incoming frames arrive between emulation slices.
+        #[cfg(target_arch = "wasm32")]
+        if let Some(emu) = &mut self.emu {
+            let bus = emu.machine.bus_mut();
+            if bus.web_nic.as_ref().is_some_and(|nic| (nic.interrupt)()) {
+                if let Some(pic) = bus.pic_mut() {
+                    pic.pulse_interrupt(5);
+                }
+            }
+        }
         let ctx = ui.ctx().clone();
         let ctx = &ctx;
 

@@ -457,6 +457,14 @@ impl MmioMapEntry {
     }
 }
 
+/// Optional register callbacks for the browser XT network adapter.
+#[cfg(target_arch = "wasm32")]
+pub struct WebNic {
+    pub read: fn(u8) -> u8,
+    pub write: fn(u8, u8),
+    pub interrupt: fn() -> bool,
+}
+
 // Main bus struct.
 // Bus contains both the system memory and IO, and owns all connected devices.
 // This ownership hierarchy allows us to avoid needing RefCells for devices.
@@ -466,6 +474,8 @@ impl MmioMapEntry {
 // But this allows us to 'disassociate' devices from the bus on io writes to allow
 // us to call them with bus as an argument.
 pub struct BusInterface {
+    #[cfg(target_arch = "wasm32")]
+    pub web_nic: Option<WebNic>,
     cpu_factor: ClockFactor,
     timing_table: Box<[TimingTableEntry; TIMING_TABLE_LEN]>,
     machine_desc: Option<MachineDescriptor>,
@@ -587,6 +597,8 @@ impl Default for BusInterface {
             dma_counter: 0,
             dma1: None,
             dma2: None,
+            #[cfg(target_arch = "wasm32")]
+            web_nic: None,
             pic1: None,
             pic2: None,
             serial: None,
